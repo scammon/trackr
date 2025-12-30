@@ -1,0 +1,228 @@
+:root {
+	/* Warm terracotta and sage color palette */
+	--color-bg: #1a1815;
+	--color-bg-elevated: #252220;
+	--color-bg-hover: #2d2a27;
+	--color-surface: #322f2b;
+	--color-border: #443f3a;
+	--color-border-subtle: #3a3632;
+	
+	--color-text: #f5f0eb;
+	--color-text-muted: #a09890;
+	--color-text-subtle: #6b6560;
+	
+	--color-primary: #e07850;
+	--color-primary-hover: #c86840;
+	--color-primary-subtle: rgba(224, 120, 80, 0.15);
+	
+	--color-accent: #7ab893;
+	--color-accent-subtle: rgba(122, 184, 147, 0.15);
+	
+	--color-warning: #e0a850;
+	--color-error: #e05050;
+	--color-success: #50c080;
+	
+	/* Typography */
+	--font-display: 'Instrument Serif', Georgia, serif;
+	--font-body: 'Sora', -apple-system, sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
+	
+	/* Spacing */
+	--space-xs: 0.25rem;
+	--space-sm: 0.5rem;
+	--space-md: 1rem;
+	--space-lg: 1.5rem;
+	--space-xl: 2rem;
+	--space-2xl: 3rem;
+	--space-3xl: 4rem;
+	
+	/* Border radius */
+	--radius-sm: 6px;
+	--radius-md: 10px;
+	--radius-lg: 16px;
+	--radius-xl: 24px;
+	
+	/* Shadows */
+	--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+	--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+	--shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html, body {
+	height: 100%;
+	font-family: var(--font-body);
+	background: var(--color-bg);
+	color: var(--color-text);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	background-image: 
+		radial-gradient(ellipse at 20% 0%, rgba(224, 120, 80, 0.08) 0%, transparent 50%),
+		radial-gradient(ellipse at 80% 100%, rgba(122, 184, 147, 0.06) 0%, transparent 50%);
+	background-attachment: fixed;
+}
+
+h1, h2, h3 {
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+h1 {
+	font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+h2 {
+	font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+h3 {
+	font-size: clamp(1.3rem, 2vw, 1.6rem);
+}
+
+a {
+	color: var(--color-primary);
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+a:hover {
+	color: var(--color-primary-hover);
+}
+
+button {
+	font-family: var(--font-body);
+	cursor: pointer;
+	border: none;
+	background: none;
+}
+
+input, textarea {
+	font-family: var(--font-body);
+	background: var(--color-bg);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	padding: var(--space-sm) var(--space-md);
+	color: var(--color-text);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, textarea:focus {
+	outline: none;
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 3px var(--color-primary-subtle);
+}
+
+::placeholder {
+	color: var(--color-text-subtle);
+}
+
+/* Utility classes */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-sm);
+	padding: var(--space-sm) var(--space-lg);
+	border-radius: var(--radius-md);
+	font-weight: 500;
+	font-size: 0.95rem;
+	transition: all 0.2s ease;
+}
+
+.btn-primary {
+	background: var(--color-primary);
+	color: white;
+}
+
+.btn-primary:hover {
+	background: var(--color-primary-hover);
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+	background: var(--color-surface);
+	color: var(--color-text);
+	border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+	background: var(--color-bg-hover);
+	border-color: var(--color-primary);
+}
+
+.btn-ghost {
+	color: var(--color-text-muted);
+}
+
+.btn-ghost:hover {
+	color: var(--color-text);
+	background: var(--color-bg-hover);
+}
+
+.card {
+	background: var(--color-bg-elevated);
+	border: 1px solid var(--color-border-subtle);
+	border-radius: var(--radius-lg);
+	padding: var(--space-lg);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-text-subtle);
+}
+
+/* Animations */
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes slideUp {
+	from { 
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to { 
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes pulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.05); }
+}
+
+.animate-fade-in {
+	animation: fadeIn 0.3s ease;
+}
+
+.animate-slide-up {
+	animation: slideUp 0.4s ease;
+}
+
